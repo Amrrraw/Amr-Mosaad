@@ -285,8 +285,13 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
 // and add one line to the set below. The page height never changes - the rail scrolls sideways.
 const SETS = [
  {project:'Colour grade - before / after',stills:[
-  {label:'Frame 1',before:'grade/grade-1-before.webp',after:'grade/grade-1-after.webp'}]}
+  {label:'Frame 1',before:'grade/grade-1-before.webp',after:'grade/grade-1-after.webp'},
+  {label:'Frame 2',before:'grade/grade-2-before.webp',after:'grade/grade-2-after.webp'},
+  {label:'Frame 3',before:'grade/grade-3-before.webp',after:'grade/grade-3-after.webp'},
+  {label:'Frame 4',before:'grade/grade-4-before.webp',after:'grade/grade-4-after.webp'}]}
 ];
+const gradeNote=document.querySelector('#grade-note');
+if(gradeNote){const n=SETS.reduce((a,s)=>a+s.stills.length,0);gradeNote.textContent=(n===1?'One graded frame':n+' graded frames')+(n===1?' with its ungraded original. ':' with their ungraded originals. ')+'Click a frame to open it large, then drag the handle to see the before underneath.';}
 const rail=document.querySelector('#grade-rail');
 const lb=document.querySelector('#lb');
 const lbMedia=document.querySelector('#lb-media');

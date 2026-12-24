@@ -39,7 +39,7 @@ section{padding-top:110px}.two-col{display:grid;grid-template-columns:1fr 1fr;ga
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 /* Glass controls and editorial details */
-@font-face{font-family:Anton;src:url('Anton-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Anton;src:url('Anton-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 body{background:radial-gradient(ellipse at 95% 42%,#17203a55,transparent 34%),radial-gradient(ellipse at 0% 75%,#33243940,transparent 30%),#090909}
 h1,h2:not(.section-head h2):not(#player-title){font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:-.015em}
 h1{font-size:clamp(65px,10vw,144px);top:15%;text-shadow:0 4px 36px #0008}
@@ -139,7 +139,7 @@ nav>a:not(.pill){padding:12px 19px;border-radius:40px}
 }
 
 </style>
-<link rel="preload" href="Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="Anton-Regular.woff" as="font" type="font/woff" crossorigin>
 <style>#explore .browse-grid{display:grid;grid-template-columns:repeat(5,minmax(148px,1fr));gap:10px;overflow-x:auto;padding:6px 2px 14px}#explore .browse-link{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:64px;padding:10px 12px;font-size:16px;border-radius:16px}#explore .browse-link>span{width:26px;height:26px}
 @media(max-width:600px){#explore .browse-grid{grid-template-columns:1fr;gap:12px;overflow-x:visible;padding:0}#explore .browse-link{min-height:64px;font-size:19px}}
 /* Before / after grade comparison */
@@ -202,7 +202,7 @@ body.lb-lock{overflow:hidden}
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <div class="hero" id="home">
-<img class="hero-image" src="Cover.png" alt="A vintage television glowing blue with the words i edit" fetchpriority="high">
+<img class="hero-image" src="Cover.webp" alt="A vintage television glowing blue with the words i edit" fetchpriority="high">
 <header><nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a><a class="pill white" href="cv.pdf" target="_blank" rel="noopener">View CV <span class="arrow-disc" aria-hidden="true">↗</span></a></nav></header>
 <h1>Amr Mosaad</h1><p class="hero-role">Cairo-based video editor &amp; colourist &middot; Indigo Media Agency since July 2024</p><svg class="doodle doodle-star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 56 36 82 15 65 43 96 50 64 57 83 85 56 66 50 96 43 65 15 84 35 57 4 50 36 43 17 16 44 35Z"/></svg><svg class="doodle doodle-orbit" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(-35 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="17" transform="rotate(35 50 50)"/><path d="m45 39 17 11-17 11Z"/></svg><span class="hero-tag" aria-hidden="true">CUT. CREATE. REPEAT. ↗</span>
 <div class="hero-bottom"><p>Video Editor &amp; AI Video Production</p><p>I am loud about my craft</p><a href="#work">Explore my work ↓</a></div>
@@ -231,10 +231,10 @@ const FEATURED = [
 ];
 // Exact filenames verified in amrrraw/Amr-Mosaad on GitHub. Case and spaces matter.
 const BRANDS = [
- ['Asfour Crystal','ASFOUR CRYSTAL.png'],['CEMEX','CEMEX.png'],['EGX','EGX.png'],['EVA','EVA.png'],['Spinneys','Spinneys.png'],
- ['MY E','mye.png'],['Asfour Creations','Afour.png'],['Gems','gems.png'],['Carofi','Carofi.png'],['MBG','MBG.png'],
- ['Football Access','Football Access.png'],['Al Rayah','AL Rayah.png'],['SGP','SGP Logo White.png'],['Bodïz','Bodïz.png'],['Al Baraka','Al Baraka.png'],
- ['ZAHF','ZAHF.png'],['TBS','TBS.png'],['ULT','ULT.png'],['Luqta','Luqta.png'],['Carofi Studio','Carofi Studio.png'],['Edgestone','Edgestone.png']
+ ['Asfour Crystal','ASFOUR CRYSTAL.webp'],['CEMEX','CEMEX.webp'],['EGX','EGX.webp'],['EVA','EVA.webp'],['Spinneys','Spinneys.webp'],
+ ['MY E','mye.webp'],['Asfour Creations','Afour.webp'],['Gems','gems.webp'],['Carofi','Carofi.webp'],['MBG','MBG.webp'],
+ ['Football Access','Football Access.webp'],['Al Rayah','AL Rayah.webp'],['SGP','SGP Logo White.webp'],['Bodïz','Bodïz.webp'],['Al Baraka','Al Baraka.webp'],
+ ['ZAHF','ZAHF.webp'],['TBS','TBS.webp'],['ULT','ULT.webp'],['Luqta','Luqta.webp'],['Carofi Studio','Carofi Studio.webp'],['Edgestone','Edgestone.webp']
 ];
 const grid = document.querySelector('#featured-grid');
 const dialog = document.querySelector('#player');
@@ -304,8 +304,8 @@ let curSet=0,curIdx=0,lastFocus=null;
 
 function buildBA(st,altBase){
  const box=document.createElement('div');box.className='ba';box.style.setProperty('--p','50%');
- const after=document.createElement('img');after.src=encodeURI(st.after);after.alt=altBase+' - graded';after.decoding='async';
- const before=document.createElement('img');before.className='ba-before';before.src=encodeURI(st.before);before.alt='';before.setAttribute('aria-hidden','true');before.decoding='async';
+ const after=document.createElement('img');after.src=encodeURI(st.after);after.alt=altBase+' - graded';after.decoding='async';after.loading='lazy';
+ const before=document.createElement('img');before.className='ba-before';before.src=encodeURI(st.before);before.alt='';before.setAttribute('aria-hidden','true');before.decoding='async';before.loading='lazy';
  const line=document.createElement('span');line.className='ba-line';line.setAttribute('aria-hidden','true');
  const knob=document.createElement('span');knob.className='ba-knob';knob.setAttribute('aria-hidden','true');knob.textContent='\u2194';
  const tl=document.createElement('span');tl.className='ba-tag ba-tag-l';tl.textContent='Ungraded';
